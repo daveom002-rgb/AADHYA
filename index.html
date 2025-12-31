@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday AADHYA 🎂🎄</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #102030, #05040a);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #fff;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding-top: 5vh;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .title {
+      font-size: clamp(2.4rem, 6vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ffe082;
+      text-shadow:
+        0 0 12px #ff6f00,
+        0 0 24px #ffca28;
+      margin-bottom: 0.4rem;
+      padding: 0 1rem;
+    }
+    .subtitle {
+      font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+      color: #c5e1a5;
+      text-shadow: 0 0 8px #1b5e20;
+      margin-bottom: 0.8rem;
+      padding: 0 1.5rem;
+    }
+    .subtitle span {
+      color: #ffcc80;
+    }
+    .hint {
+      font-size: 0.9rem;
+      color: #90caf9;
+      margin-bottom: 0.5rem;
+    }
+    .bottom {
+      position: fixed;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #e0e0e0;
+      z-index: 3;
+      text-shadow: 0 0 6px #000;
+    }
+    .tree-container {
+      position: fixed;
+      right: 4vw;
+      bottom: 5vh;
+      width: min(32vw, 140px);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .tree {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      max-height: 38vh;
+      margin: 0 auto;
+    }
+    .tree-part {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-style: solid;
+      border-color: transparent transparent #1b5e20 transparent;
+    }
+    .tree-part:nth-child(1) {
+      top: 10%;
+      border-width: 0 35px 65px 35px;
+    }
+    .tree-part:nth-child(2) {
+      top: 32%;
+      border-width: 0 45px 75px 45px;
+    }
+    .tree-part:nth-child(3) {
+      top: 56%;
+      border-width: 0 55px 85px 55px;
+    }
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 22px;
+      height: 40px;
+      transform: translateX(-50%);
+      background: #5d4037;
+      border-radius: 4px;
+    }
+    .star {
+      position: absolute;
+      top: 2%;
+      left: 50%;
+      transform: translateX(-50%) rotate(18deg);
+      width: 26px;
+      height: 26px;
+      color: #ffeb3b;
+      filter: drop-shadow(0 0 6px #fff176);
+    }
+    .star:before, .star:after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 26px;
+      height: 26px;
+      background: currentColor;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%,
+                         50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    .star:after {
+      transform: rotate(36deg);
+    }
+    .tree-light {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff5252;
+      box-shadow: 0 0 10px currentColor;
+    }
+    .tree-light:nth-of-type(1) { top: 26%; left: 40%; background:#ff5252;}
+    .tree-light:nth-of-type(2) { top: 36%; left: 60%; background:#ffa726;}
+    .tree-light:nth-of-type(3) { top: 44%; left: 32%; background:#42a5f5;}
+    .tree-light:nth-of-type(4) { top: 54%; left: 70%; background:#ab47bc;}
+    .tree-light:nth-of-type(5) { top: 64%; left: 45%; background:#66bb6a;}
+    .tree-light:nth-of-type(6) { top: 74%; left: 28%; background:#ffca28;}
+
+    @media (max-width: 600px) {
+      .tree-container {
+        width: 110px;
+        right: 2vw;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="sky"></canvas>
+
+  <div class="overlay">
+    <div class="title">HAPPY BIRTHDAY AADHYA</div>
+    <div class="subtitle">
+      Wishing you a magical <span>Christmas Birthday</span> full of joy,
+      laughter, and sparkle! 🎄🎁
+    </div>
+    <div class="hint">Tap / touch anywhere to launch more fireworks and balloons! 🎆🎈</div>
+  </div>
+
+  <div class="tree-container">
+    <div class="tree">
+      <div class="star"></div>
+      <div class="tree-part"></div>
+      <div class="tree-part"></div>
+      <div class="tree-part"></div>
+      <div class="trunk"></div>
+      <div class="tree-light"></div>
+      <div class="tree-light"></div>
+      <div class="tree-light"></div>
+      <div class="tree-light"></div>
+      <div class="tree-light"></div>
+      <div class="tree-light"></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    With lots of love on your special Christmas birthday, dear Aadhya 💖
+  </div>
+
+  <script>
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+
+    let fireworks = [];
+    let balloons = [];
+    const fwColors = ["#ff5252", "#ffca28", "#40c4ff", "#b388ff", "#69f0ae", "#ff80ab"];
+    const balloonColors = ["#ff8a80", "#ff80ab", "#82b1ff", "#b9f6ca", "#ffd180", "#ffff8d"];
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function createFirework(x, y) {
+      const count = 55;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = Math.random() * 4 + 2;
+        fireworks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          radius: Math.random() * 2.2 + 1,
+          color: fwColors[Math.floor(Math.random() * fwColors.length)]
+        });
+      }
+    }
+
+    function createBalloon(x) {
+      const startY = window.innerHeight + 40;
+      balloons.push({
+        x,
+        y: startY,
+        vy: -(Math.random() * 0.4 + 0.6),
+        swing: Math.random() * 16 + 8,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 1,
+        color: balloonColors[Math.floor(Math.random() * balloonColors.length)]
+      });
+    }
+
+    function randomCelebration() {
+      const x = Math.random() * window.innerWidth * 0.9 + window.innerWidth * 0.05;
+      const y = Math.random() * window.innerHeight * 0.4 + window.innerHeight * 0.1;
+      createFirework(x, y);
+
+      const balloonsCount = Math.floor(Math.random() * 3) + 2;
+      for (let i = 0; i < balloonsCount; i++) {
+        const bx = Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1;
+        createBalloon(bx);
+      }
+    }
+
+    setInterval(randomCelebration, 1500);
+    for (let i = 0; i < 4; i++) {
+      setTimeout(randomCelebration, i * 700);
+    }
+
+    function drawFireworks() {
+      fireworks.forEach((p, index) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.alpha -= 0.012;
+
+        if (p.alpha <= 0) {
+          fireworks.splice(index, 1);
+          return;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawBalloons() {
+      balloons.forEach((b, index) => {
+        b.y += b.vy;
+        b.phase += 0.02;
+        const offsetX = Math.sin(b.phase) * (b.swing / 2);
+        if (b.y + 60 < -40) {
+          balloons.splice(index, 1);
+          return;
+        }
+
+        const bx = b.x + offsetX;
+        const by = b.y;
+
+        ctx.save();
+        ctx.globalAlpha = 0.9;
+        ctx.beginPath();
+        ctx.moveTo(bx, by - 28);
+        ctx.quadraticCurveTo(bx - 3, by - 10, bx, by + 16);
+        ctx.quadraticCurveTo(bx + 3, by - 10, bx, by - 28);
+        ctx.closePath();
+        ctx.fillStyle = b.color;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(bx, by + 16);
+        ctx.lineTo(bx - 3, by + 22);
+        ctx.lineTo(bx + 3, by + 22);
+        ctx.closePath();
+        ctx.fillStyle = "#f5f5f5";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(bx, by + 22);
+        ctx.lineTo(bx, by + 50);
+        ctx.strokeStyle = "rgba(245,245,245,0.7)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.restore();
+      });
+    }
+
+    function render() {
+      ctx.fillStyle = "rgba(4, 6, 15, 0.28)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      drawFireworks();
+      drawBalloons();
+
+      requestAnimationFrame(render);
+    }
+    render();
+
+    function launchFromEvent(e) {
+      const rect = canvas.getBoundingClientRect();
+      let x, y;
+      if (e.touches && e.touches.length > 0) {
+        x = e.touches[0].clientX - rect.left;
+        y = e.touches[0].clientY - rect.top;
+      } else {
+        x = e.clientX - rect.left;
+        y = e.clientY - rect.top;
+      }
+      createFirework(x, y);
+      createBalloon(x);
+    }
+
+    window.addEventListener("click", launchFromEvent);
+    window.addEventListener("touchstart", launchFromEvent);
+  </script>
+</body>
+</html>
